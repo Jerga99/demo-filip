@@ -120,3 +120,8 @@
     @apply bg-background text-foreground;
   }
 }
+
+body, html {
+  height: 100%;
+  color:white;
+}
