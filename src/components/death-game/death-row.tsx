@@ -24,7 +24,7 @@ function DeathRow({ tileCount, isDisabled, activeRow }: DeathRowProps) {
   }
 
   return (
-    <div className="h-[70px] w-[600px] bg-gray-700">
+    <div className="w-full max-h-26 bg-gray-700 rounded-lg flex-shrink-0 p-4">
       <div className="flex h-full gap-2 justify-center items-center">
         { Array.from({ length: tileCount }).map((_, index) => (
           <DeathSquare

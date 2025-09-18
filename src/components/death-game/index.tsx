@@ -32,12 +32,12 @@ function DeathGame() {
   }
 
   return (
-    <div className="flex flex-col gap-2 h-full">
+    <div className="flex flex-col h-full gap-2 max-w-[600px] w-full">
       <div>
         {isPlayed ? "playing" : "not playing"}
         Active Row: {activeRow}
       </div>
-      <div className="flex flex-col-reverse overflow-y-auto flex-1" ref={containerRef}>
+      <div className="flex max-h-[60%] flex-col-reverse overflow-y-auto flex-1 gap-3" ref={containerRef}>
         {ROWS.map((tileCount, index) => (
           <DeathRow
             key={index}

@@ -11,13 +11,12 @@ interface DeathSquareProps {
 }
 
 function DeathSquare({idx, onTileClick, isDisabled, isActive, deathTileIdx}: DeathSquareProps) {
-
   const isDeathTile = deathTileIdx === idx;
 
   return (
     <button
       className={cn([
-        "h-[80%] w-16 bg-gray-500 disabled:cursor-not-allowed aspect-square", isActive && "bg-green-500",
+        "w-[12%] bg-gray-500 disabled:cursor-not-allowed aspect-square", isActive && "bg-green-500",
         isActive && !isDeathTile && "bg-green-500",
         isDeathTile && "bg-red-500"
       ])}
