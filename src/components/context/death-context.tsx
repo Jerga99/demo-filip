@@ -22,6 +22,8 @@ export interface DeathContext {
   setDeathRows: Dispatch<SetStateAction<DeathRow[]>>;
   setIsPlaying: Dispatch<SetStateAction<boolean>>;
   setResult: Dispatch<SetStateAction<GameResult>>;
+  startGame: () => void;
+  cashOut: () => void;
 }
 
 
@@ -34,6 +36,8 @@ export const DeathContext = createContext<DeathContext>({
   setDeathRows: () => {},
   setIsPlaying: () => {},
   setResult: () => {},
+  startGame: () => {},
+  cashOut: () => {},
 });
 
 export const DeathProvider = DeathContext.Provider;

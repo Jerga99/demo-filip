@@ -9,6 +9,18 @@ export function DeathProvider({ children }: { children: React.ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [result, setResult] = useState(GameResult.NOT_PLAYED);
 
+  const startGame = () => {
+    setIsPlaying(true);
+    setActiveRow(0);
+    setResult(GameResult.NOT_PLAYED);
+    setDeathRows([]);
+  }
+
+  const cashOut = () => {
+    setIsPlaying(false);
+    setResult(GameResult.WIN);
+  }
+
   return (
     <DeathContext.Provider
       value={{
@@ -16,6 +28,8 @@ export function DeathProvider({ children }: { children: React.ReactNode }) {
         deathRows,
         isPlaying,
         result,
+        startGame,
+        cashOut,
         setActiveRow,
         setDeathRows,
         setIsPlaying,

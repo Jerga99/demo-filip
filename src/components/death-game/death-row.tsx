@@ -77,7 +77,9 @@ function DeathRow({ tileCount, isDisabled, index, activeRow }: DeathRowProps) {
 
   return (
     <>
-      <div className={cn([
+      <div
+      data-row-index={index}
+      className={cn([
         "w-full max-h-26 bg-gray-900 rounded-lg flex-shrink-0 p-4",
         isActive && "border-2 border-lime-500",
         (isActive && result === GameResult.LOSE) && "border-2 border-red-500"
