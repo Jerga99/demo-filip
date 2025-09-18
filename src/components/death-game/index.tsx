@@ -13,7 +13,7 @@ const ROWS = [
 
 function DeathGame() {
   const { isPlaying, setIsPlaying, setActiveRow, activeRow, deathRows, result, setResult, setDeathRows } = useDeath();
-const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     scrollToBottom();
@@ -56,6 +56,7 @@ const containerRef = useRef<HTMLDivElement>(null);
           <DeathRow
             key={index}
             activeRow={deathRows[index]}
+            isActive={activeRow === index}
             isDisabled={activeRow !== index}
             tileCount={tileCount}
           />
@@ -91,7 +92,7 @@ const containerRef = useRef<HTMLDivElement>(null);
             >START GAME
             </button>
           }
-          {isPlaying &&  result !== GameResult.LOSE &&
+          {isPlaying && result !== GameResult.LOSE &&
             <button
               className="bg-white p-4 rounded-lg text-black disabled:cursor-not-allowed disabled:opacity-50"
               disabled={activeRow <= 0}
