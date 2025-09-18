@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { animate } from "framer-motion";
 import { useRef } from "react";
+import { useDeath } from "../context/death-context";
 
 interface DeathSquareProps {
   idx: number;
@@ -13,6 +14,7 @@ interface DeathSquareProps {
 }
 
 function DeathSquare({ idx, onTileClick, isDisabled, isActive, deathTileIdx }: DeathSquareProps) {
+  const { isPlaying } = useDeath();
   const isDeathTile = deathTileIdx === idx;
   const tileRef = useRef<HTMLButtonElement>(null);
 
@@ -42,7 +44,11 @@ function DeathSquare({ idx, onTileClick, isDisabled, isActive, deathTileIdx }: D
         isDeathTile && "bg-red-500",
         (!isActive && !isDeathTile) && "hover:bg-gray-700"
       ])}
-      onClick={() => revealTile(idx)}
+      onClick={() => {
+        if (isPlaying) {
+          revealTile(idx)
+        }
+      }}
       disabled={isDisabled}
     >
     </button>
