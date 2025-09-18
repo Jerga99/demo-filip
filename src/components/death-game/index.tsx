@@ -1,27 +1,43 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useDeath } from "../context/death-context";
 import DeathRow from "./death-row";
 
 const ROWS = [
   7, 6, 5, 4, 3, 4, 5, 6,
+  7, 6, 5, 4, 3, 4, 5, 6,
+  7, 6, 5, 4, 3, 4, 5, 6,
 ];
 
 function DeathGame() {
   const { isPlayed, setIsPlayed, setActiveRow, activeRow, deathRows } = useDeath();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [deathRows]);
 
   const startGame = () => {
     setIsPlayed(true);
     setActiveRow(0);
   }
 
+  const scrollToBottom = () => {
+    const container = containerRef.current;
+
+    if (container) {
+      container.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 h-full">
       <div>
         {isPlayed ? "playing" : "not playing"}
         Active Row: {activeRow}
       </div>
-      <div className="flex flex-col-reverse">
+      <div className="flex flex-col-reverse overflow-y-auto flex-1" ref={containerRef}>
         {ROWS.map((tileCount, index) => (
           <DeathRow
             key={index}

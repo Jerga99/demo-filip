@@ -1,5 +1,5 @@
 "use client";
-import { DeathRow, useDeath } from "../context/death-context";
+import { type DeathRow, useDeath } from "../context/death-context";
 import DeathSquare from "./death-square";
 
 interface DeathRowProps {
