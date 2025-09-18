@@ -6,7 +6,7 @@ import { useRef } from "react";
 
 interface DeathSquareProps {
   idx: number;
-  onTileClick: (idx: number) => void;
+  onTileClick: (idx: number, squareElement: HTMLElement) => void;
   isDisabled: boolean;
   isActive: boolean;
   deathTileIdx: number;
@@ -27,7 +27,7 @@ function DeathSquare({ idx, onTileClick, isDisabled, isActive, deathTileIdx }: D
         },
         onComplete: () => {
           tileRef.current!.style.transform = "translateX(0px)";
-          onTileClick(idx);
+          onTileClick(idx, tileRef.current!);
         }
       });
     }
