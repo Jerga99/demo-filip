@@ -7,23 +7,33 @@ export interface DeathRow {
   deathTile: number;
 }
 
+export enum GameResult {
+  WIN = "win",
+  LOSE = "lose",
+  NOT_PLAYED = "not_played",
+}
+
 export interface DeathContext {
+  result: GameResult;
   activeRow: number;
   deathRows: DeathRow[];
-  isPlayed: boolean;
+  isPlaying: boolean;
   setActiveRow: Dispatch<SetStateAction<number>>;
-  setDeathRows: (deathRows: DeathRow[]) => void;
-  setIsPlayed: (played: boolean) => void;
+  setDeathRows: Dispatch<SetStateAction<DeathRow[]>>;
+  setIsPlaying: Dispatch<SetStateAction<boolean>>;
+  setResult: Dispatch<SetStateAction<GameResult>>;
 }
 
 
 export const DeathContext = createContext<DeathContext>({
+  result: GameResult.NOT_PLAYED,
   activeRow: -1,
   deathRows: [],
-  isPlayed: false,
+  isPlaying: false,
   setActiveRow: () => {},
-  setDeathRows: (_deathRows: DeathRow[]) => {},
-  setIsPlayed: (_played: boolean) => {},
+  setDeathRows: () => {},
+  setIsPlaying: () => {},
+  setResult: () => {},
 });
 
 export const DeathProvider = DeathContext.Provider;

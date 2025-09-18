@@ -16,8 +16,8 @@ function DeathSquare({idx, onTileClick, isDisabled, isActive, deathTileIdx}: Dea
   return (
     <button
       className={cn([
-        "w-[12%] bg-gray-500 disabled:cursor-not-allowed aspect-square", isActive && "bg-green-500",
-        isActive && !isDeathTile && "bg-green-500",
+        "w-[12%] bg-gray-800 disabled:cursor-not-allowed aspect-square rounded-lg", isActive && "bg-lime-400",
+        isActive && !isDeathTile && "bg-lime-400",
         isDeathTile && "bg-red-500"
       ])}
       onClick={() => onTileClick(idx)}

@@ -1,5 +1,5 @@
 "use client";
-import { type DeathRow, useDeath } from "../context/death-context";
+import { type DeathRow, GameResult, useDeath } from "../context/death-context";
 import DeathSquare from "./death-square";
 
 interface DeathRowProps {
@@ -9,13 +9,15 @@ interface DeathRowProps {
 }
 
 function DeathRow({ tileCount, isDisabled, activeRow }: DeathRowProps) {
-  const { isPlayed, deathRows, setDeathRows, setActiveRow } = useDeath();
+  const { isPlaying, deathRows, setDeathRows, setActiveRow, setIsPlaying, setResult } = useDeath();
 
   function onTileClick(idx: number) {
     const deathTile = Math.floor(Math.random() * tileCount);
 
-    if (idx === deathTile && !isPlayed) {
+    if (idx === deathTile && isPlaying) {
       setDeathRows([...deathRows, { idx, selectedTile: deathTile, deathTile }]);
+      setIsPlaying(false);
+      setResult(GameResult.LOSE);
     }
     else {
       setDeathRows([...deathRows, { idx, selectedTile: deathTile, deathTile }]);
@@ -24,7 +26,7 @@ function DeathRow({ tileCount, isDisabled, activeRow }: DeathRowProps) {
   }
 
   return (
-    <div className="w-full max-h-26 bg-gray-700 rounded-lg flex-shrink-0 p-4">
+    <div className="w-full max-h-26 bg-gray-900 rounded-lg flex-shrink-0 p-4">
       <div className="flex h-full gap-2 justify-center items-center">
         { Array.from({ length: tileCount }).map((_, index) => (
           <DeathSquare

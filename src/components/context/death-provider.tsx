@@ -1,17 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { DeathContext, DeathRow } from "./death-context";
+import { DeathContext, DeathRow, GameResult } from "./death-context";
 
 export function DeathProvider({ children }: { children: React.ReactNode }) {
   const [activeRow, setActiveRow] = useState(-1);
   const [deathRows, setDeathRows] = useState<DeathRow[]>([]);
-  const [isPlayed, setIsPlayed] = useState(false);
-
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [result, setResult] = useState(GameResult.NOT_PLAYED);
 
   return (
     <DeathContext.Provider
-      value={{ activeRow, deathRows, setActiveRow, setDeathRows, isPlayed, setIsPlayed }}
+      value={{
+        activeRow,
+        deathRows,
+        isPlaying,
+        result,
+        setActiveRow,
+        setDeathRows,
+        setIsPlaying,
+        setResult,
+      }}
     >
       {children}
     </DeathContext.Provider>
