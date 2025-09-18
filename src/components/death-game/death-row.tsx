@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 interface DeathRowProps {
   tileCount: number;
   isDisabled: boolean;
+  index: number;
   activeRow: DeathRow;
-  isActive: boolean;
 }
 
-function DeathRow({ tileCount, isDisabled, activeRow, isActive }: DeathRowProps) {
-  const { isPlaying, deathRows, result, setDeathRows, setActiveRow, setIsPlaying, setResult } = useDeath();
+function DeathRow({ tileCount, isDisabled, index, activeRow }: DeathRowProps) {
+  const { isPlaying, deathRows, result, setDeathRows, setActiveRow, setIsPlaying, activeRow: activeRowIdx, setResult } = useDeath();
 
   function onTileClick(idx: number) {
     const deathTile = Math.floor(Math.random() * tileCount);
@@ -26,6 +26,9 @@ function DeathRow({ tileCount, isDisabled, activeRow, isActive }: DeathRowProps)
       setActiveRow((prevAr: number) => prevAr + 1);
     }
   }
+
+  const activeIdx = result === GameResult.WIN ? activeRowIdx - 1 : activeRowIdx;
+  const isActive = activeIdx === index;
 
   return (
     <div className={cn([

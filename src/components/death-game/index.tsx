@@ -55,8 +55,8 @@ function DeathGame() {
         {ROWS.map((tileCount, index) => (
           <DeathRow
             key={index}
+            index={index}
             activeRow={deathRows[index]}
-            isActive={activeRow === index}
             isDisabled={activeRow !== index}
             tileCount={tileCount}
           />
