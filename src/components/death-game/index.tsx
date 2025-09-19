@@ -62,11 +62,8 @@ function DeathGame() {
 
   return (
     <div className="flex flex-col h-full gap-2 max-w-[600px] w-full">
-      <div>
-        {isPlaying ? "playing" : "not playing"} | Active Row: {activeRow} | Game Result: {result}
-      </div>
       <div
-        className="flex max-h-[60%] flex-col-reverse overflow-y-auto hide-scrollbar scroll-smooth flex-1 gap-3"
+        className="flex flex-col-reverse overflow-y-auto hide-scrollbar scroll-smooth flex-1 gap-3"
         ref={containerRef}
       >
         {ROWS.map((tileCount, index) => (
